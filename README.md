@@ -1,10 +1,10 @@
 # 천사의 시 (PC엔진 SUPER CD-ROM²) 비공식 한글패치
 
-PC엔진 SUPER CD-ROM² 일본판 **天使の詩** 비공식 한국어 패치입니다. 모든 문장을 직접 번역했습니다. (v1.0, 2026-12-24)
+PC엔진 SUPER CD-ROM² 일본판 **天使の詩** 비공식 한국어 패치입니다. 모든 문장을 직접 번역했습니다. (v1.0.1, 2026-12-24)
 
 **[패치 다운로드](../../releases/latest)** · [기술 설명](docs/TECHNICAL.md) · [재빌드](docs/BUILD.md) · [변경 기록](CHANGELOG.md) · [권리 안내](RIGHTS.md)
 
-릴리즈에는 패치 파일 `Tenshi_no_Uta_PCE_KO_v1.0.xdelta` (약 0.9MB, 무압축) 하나만 있습니다. 게임 원본과 완성 이미지는 제공하지 않습니다.
+릴리즈에는 패치 파일 `Tenshi_no_Uta_PCE_KO_v1.0.1.xdelta` (약 0.9MB, 무압축) 하나만 있습니다. 게임 원본과 완성 이미지는 제공하지 않습니다.
 
 ![타이틀](docs/images/01_title.png)
 
@@ -24,11 +24,11 @@ PC엔진 SUPER CD-ROM² 일본판 **天使の詩** 비공식 한국어 패치입
 | 원본 BIN MD5 | `105018abed529992a6effddec29b2107` |
 | 원본 BIN SHA-1 | `c6175f03e9ad356d51167e2cb44a12df779dd509` |
 | 원본 BIN SHA-256 | `56b56fd6c50673a27dfcd3fcc1dc4b567ca469910d75f540b195879e054983bf` |
-| xdelta 크기 | 884,990 바이트 |
-| xdelta SHA-256 | `a18bc0b0e28b2b134f12e7d24656cd9acc5d1a40225b7a22e63a4c33b01d4bb7` |
+| xdelta 크기 | 898,856 바이트 |
+| xdelta SHA-256 | `2d1677b0da71fbba105c74e13133cb9e53eb8b76dc780b9fb7c1e8d7daae3344` |
 | 결과 BIN 크기 | 502,144,944 바이트 (원본과 같음) |
-| 결과 BIN MD5 | `3e185d90d0e4fdbea88bc80fdd4138dd` |
-| 결과 BIN SHA-256 | `604d1fccf8be187e0f92533554c8dc7aaf982e5767d65053d888c4d65fbf444a` |
+| 결과 BIN MD5 | `9eafe7beadb320994f03dcc0edab457c` |
+| 결과 BIN SHA-256 | `31e1bd07bec17b3e34c5ae2fde6a7ee0279980044e6d5a4897dce7f0863ac6a5` |
 
 ## 적용 방법
 1. 원본을 **BIN 하나 + CUE** 로 준비합니다.
@@ -42,7 +42,7 @@ PC엔진 SUPER CD-ROM² 일본판 **天使の詩** 비공식 한국어 패치입
      ```
 2. xdeltaUI 같은 도구로 xdelta를 적용합니다. (Patch = xdelta, Source File = 원본 BIN, Output File = 새 파일명)
    ```
-   xdelta3 -d -s "Tenshi no Uta (Japan).bin" Tenshi_no_Uta_PCE_KO_v1.0.xdelta "Tenshi no Uta (Korean).bin"
+   xdelta3 -d -s "Tenshi no Uta (Japan).bin" Tenshi_no_Uta_PCE_KO_v1.0.1.xdelta "Tenshi no Uta (Korean).bin"
    ```
 3. 원본 `.cue` 를 복사해 이름을 바꾸고, 첫 줄 `FILE "..."` 을 새 BIN 파일명으로 고칩니다.
 4. 만들어진 `.cue` 를 PC엔진 CD를 지원하는 에뮬레이터에서 실행합니다. **시스템 카드 3.0(SUPER CD-ROM²)** 이 필요합니다.

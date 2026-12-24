@@ -16,5 +16,5 @@ if os.path.exists(N+'.chd'): os.remove(N+'.chd')
 r=subprocess.run([os.path.abspath('tools/chdman.exe'),'createcd','-i',N+'.cue','-o',N+'.chd','-np','3'],capture_output=True,text=True); print(r.stdout[-200:],r.stderr[-200:])
 p=N+'.xdelta'
 if os.path.exists(p): os.remove(p)
-subprocess.run([os.path.abspath('xdelta.exe'),'-e','-0','-S','none','-s','Tenshi no Uta (Japan).chd',N+'.chd',p],check=True)
+subprocess.run([os.path.abspath('xdelta.exe'),'-e','-0','-S','none','-f','-s','work/orig.bin',N+'.bin',p],check=True)
 for q in(N+'.bin',N+'.chd',p): print(q,os.path.getsize(q))

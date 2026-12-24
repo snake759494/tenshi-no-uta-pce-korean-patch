@@ -818,6 +818,12 @@ putw: sta WSAT,x
  sta WSAT,x
  inx
  rts
+; 스프라이트 표를 통째로 지우는 곳: 개수도 0으로(안 그러면 자막이 앞 장면 인물을 되살림)
+clr: stz $2326
+ lda #0
+ sta $f7
+ st0 #$00
+ rts
 OFX: .db 0,32,64,96,192,224,128,160
 wsub: lda #192
  cpx #41
@@ -936,6 +942,7 @@ def run(D,O,glyph):
     for a in(0x8699,0x8799): pt(a,'8d8e25',J(0x20,'ringw'))
     for a in(0x6580,0x6ade,0x6fa1,0x749a): pt(a,'a9008d8d25a9608d8e25',b'\x80\x08')
     pt(0x4f10,'204be0',J(0x20,'start'))
+    pt(0x42fc,'a90085f70300',J(0x20,'clr')+b'\xea\xea\xea')
     pt(0x47bd,'e60dd002e60e4c',J(0x4c,'mode'))
     # 덧읽기 데이터
     S=subs(); base=bytes(P); info=[]
