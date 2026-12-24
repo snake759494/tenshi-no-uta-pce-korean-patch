@@ -1,7 +1,6 @@
 # 영상 재생기(4814섹터, $4000 적재): 경고문·크레딧·스태프롤 한글화 + 자막(스프라이트)
 import sys,re,os; sys.path.insert(0,'tools')
 from asm import asm
-from PIL import Image,ImageDraw,ImageFont
 B=4814*2048
 OVL=7124           # 덧읽기 데이터: 장면 0-11, 12(숨은 음성) 각 4섹터, 그 뒤 스태프롤 글꼴 4섹터
 OV,OVE=0x5800,0x762c   # 762c: 숨은 음성 진입
@@ -10,16 +9,9 @@ BANK=20            # 스태프롤 글꼴 은행 = 22d0+20 (장면 10이 안 쓰�
 RES={9:19}         # 게임 스프라이트가 40개를 넘는 장면
 CUEF=os.environ.get('CUEF','tr/cue.txt')
 SUB=7              # 자막 VRAM 단위(128워드)
-FT16=ImageFont.truetype('NanumSquareNeo-bRg.ttf',15)
-def g16(c):
-    im=Image.new('1',(32,32));q=ImageDraw.Draw(im);q.fontmode='1'
-    if c.strip():
-        q.text((8,20),c,1,FT16,anchor='ls'); x0,y0,x1,y1=im.getbbox()
-        g=Image.new('1',(16,16)); X=(16-(x1-x0))//2; Y=1+y0-(20-13); Y=max(0,min(Y,16-(y1-y0))); g.paste(im.crop((x0,y0,x1,y1)),(X,Y)); im=g
-    return b''.join(sum(1<<(15-x) for x in range(16) if im.getpixel((x,y))).to_bytes(2,'big') for y in range(16))
-def g12(c,glyph):
-    if not c.strip(): return bytes(32)
-    r=glyph(c); return b''.join((0 if not 2<=y<14 else r[y-2]<<2).to_bytes(2,'big') for y in range(16))
+import galmuri
+def g16(c): return b''.join(v.to_bytes(2,'big') for v in (galmuri.cell(14,c,16,16,0,1) if c.strip() else [0]*16))
+def g12(c,glyph): return b''.join(v.to_bytes(2,'big') for v in (galmuri.cell(11,c,16,16,0,2) if c.strip() else [0]*16))
 SRC=r'''
  .org $9624
 TICK: .dw 0
@@ -872,17 +864,16 @@ def pack12(glyph,c):
     r=glyph(c)
     if c in NAR: k=max(v.bit_length() for v in r); r=[v<<(11-k) if k<11 else v for v in r]
     return b''.join((r[y]<<12|r[y+1]).to_bytes(3,'big') for y in range(0,12,2))
+LOGOF=os.environ.get('LOGOF','11b'); LOGOF=int(LOGOF) if LOGOF.isdigit() else LOGOF
 def logo():
     """타이틀 로고 아래 '천사의 시': 흰 테두리 초록 글씨, 96x16"""
-    W=96; f=ImageFont.truetype('NanumSquareNeo-dEb.ttf',15); im=Image.new('1',(W,32));q=ImageDraw.Draw(im);q.fontmode='1'
-    x=0
+    W=96; P=[]; x=0; k=LOGOF
     for c in '천사의 시':
-        if c==' ': x+=5; continue
-        q.text((x+2,20),c,1,f,anchor='ls'); x+=int(q.textlength(c,font=f))+1
-    x0,y0,x1,y1=im.getbbox(); g=im.crop((x0,y0,x1,y1)); w,h=g.size; assert h<=14 and w<=W-2,(w,h)
-    X=(W-w)//2; Y=1
+        if c==' ': x+=6; continue
+        P+=[(x+a,b) for a,b in galmuri.bits(k,c)]; x+=galmuri.SZ[k][1]+1
+    x0=min(a for a,b in P); w=max(a for a,b in P)-x0+1; X=(W-w)//2-x0; Y=1+(14-galmuri.SZ[k][2])//2
+    on={(X+a,Y+b) for a,b in P}
     px=[[0]*W for _ in range(16)]
-    on={(X+a,Y+b) for a in range(w) for b in range(h) if g.getpixel((a,b))}
     for a,b in on:
         for i in(-1,0,1):
             for j in(-1,0,1):
@@ -973,14 +964,7 @@ def run(D,O,glyph):
     D[B:B+20*2048]=P; print('자막(장면,개수,글자,여유)',info)
     return L
 
-def plain():
-    FT=ImageFont.truetype('NanumSquareNeo-bRg.ttf',12)
-    def glyph(c):
-        im=Image.new('1',(24,24));q=ImageDraw.Draw(im);q.fontmode='1';q.text((6,6),c,1,FT)
-        x0,y0,x1,y1=im.getbbox(); X=min(max(x0-7,0),12-(x1-x0)); Y=min(max(y0-7,0),12-(y1-y0))
-        g=Image.new('1',(12,12)); g.paste(im.crop((x0,y0,x1,y1)),(X,Y))
-        return [sum((1<<(11-x)) for x in range(12) if g.getpixel((x,y))) for y in range(12)]
-    return glyph
+def plain(): return galmuri.glyph
 if __name__=='__main__':
     # 빠른 다시 만들기: work/pre.iso(대사까지 끝난 것)에 영상 부분만 입힌다
     glyph=plain()

@@ -7,24 +7,18 @@ from areas import d as ORG, A
 from PIL import Image,ImageDraw,ImageFont
 D=bytearray(ORG)
 # ---------- 글꼴
-FT=ImageFont.truetype('NanumSquareNeo-bRg.ttf',12)
-def glyph(c):
-    im=Image.new('1',(24,24));q=ImageDraw.Draw(im);q.fontmode='1';q.text((6,6),c,1,FT)
-    x0,y0,x1,y1=im.getbbox(); X=min(max(x0-7,0),12-(x1-x0)); Y=min(max(y0-7,0),12-(y1-y0))
-    px=im.crop((x0,y0,x1,y1)); g=Image.new('1',(12,12)); g.paste(px,(X,Y))
-    r=[sum((1<<(11-x)) for x in range(12) if g.getpixel((x,y))) for y in range(12)]
-    return r
+from galmuri import glyph,bits,adv
 def pack(r):
     o=b''
     for y in range(0,12,2): v=r[y]<<12|r[y+1]; o+=v.to_bytes(3,'big')
     return o
 FONT=lambda cs:b''.join(pack(glyph(c)) for c in cs)
-HG={0:[],1:[(9,'.11'),(10,'.11')],2:[(9,'.11'),(10,'.11'),(11,'..1')],3:[(y,'.11') for y in range(1,8)]+[(9,'.11'),(10,'.11')],
- 4:[(1,'.111'),(2,'1...1'),(3,'....1'),(4,'...1'),(5,'..1'),(6,'..1'),(7,'..1'),(9,'..1'),(10,'..1')],
- 5:[(1,'..11'),(2,'.11'),(3,'.11')],6:[(1,'.11'),(2,'.11'),(3,'11')],7:[(4,'.11'),(5,'.11'),(8,'.11'),(9,'.11')]}
+HG=' .,!?‘’:'       # 반 칸(6픽셀) 부호: 갈무리11, 한글과 같은 밑선
 def half(n):
-    r=bytearray(12)
-    for y,s in HG[n]: r[y]=sum(0x80>>i for i,c in enumerate(s) if c=='1')
+    r=bytearray(12); P=bits(11,HG[n]) if n else ()
+    if P:
+        a=min(x for x,y in P); w=max(x for x,y in P)-a+1; assert w<=6,(HG[n],w); o=min(1,6-w)
+        for x,y in P: r[y]|=0x80>>(x-a+o)
     return bytes(r)
 # ---------- 배치
 class Pool:

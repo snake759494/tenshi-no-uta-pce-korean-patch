@@ -1,7 +1,7 @@
 # 영상 11(성우 소개) 배경 그림의 손글씨 이름을 한글로 다시 그린다 (배경 16색 타일, 단색 바탕)
 import sys; sys.path.insert(0,'tools')
 import lz,simv,gfx
-from PIL import Image,ImageDraw,ImageFont
+import galmuri
 # 장면 순서 : [(원본 글자 범위 x0,y0,x1,y1, [세로줄…], 굵기, 가로쓰기)]
 N=[[((86,1,122,127),['타카시마 가라'],'eb',0)],
    [((4,1,39,124),['이노우에 카즈히코'],'eb',0)],
@@ -12,7 +12,6 @@ N=[[((86,1,122,127),['타카시마 가라'],'eb',0)],
    [((2,0,48,19),['제가'],'b',1),((6,20,34,54),['후'],'eb',0),((93,15,119,43),['지'],'eb',0),((102,42,127,75),['입니다'],'b',3)]]
 # 글자와 맞닿은 그림(지팡이 별, 손가락)은 떼어 놓고 센다
 STOP={4:(26,55,90,75),6:(4,51,36,70)}
-F={'eb':'NanumSquareNeo-dEb.ttf','b':'NanumSquareNeo-cBd.ttf'}
 def get(b,bat):
     """덩어리 타일 -> 128x128 색 번호"""
     g=[[0]*128 for _ in range(128)]
@@ -43,11 +42,6 @@ def comp(g,bg,st0=(0,0,0,0)):
                         if 0<=u<128 and 0<=v<128 and not seen[v][u] and g[v][u]!=bg: seen[v][u]=1; st.append((u,v))
             R.append(P)
     return R
-def letter(c,w,h,f):
-    """글자를 w×h 칸에 꽉 차게 (4배로 그려 줄임)"""
-    im=Image.new('L',(400,400)); ImageDraw.Draw(im).text((60,60),c,255,ImageFont.truetype(f,200)); im=im.crop(im.getbbox())
-    if c=='.': w=h=3
-    return im.resize((w,h),Image.LANCZOS).point(lambda v:255 if v>118 else 0)
 def run(D,show=None):
     I=gfx.Img(D,11); L=[]
     def cb(s,part,x):
@@ -71,32 +65,24 @@ def run(D,show=None):
             for a,q in S: g[q][a]=bg
             bx=(1,bx[1],27,bx[3]) if n==4 and mode==0 else bx
             W=bx[2]-bx[0]; H=bx[3]-bx[1]; e=1 if outl else 0; on=set()
-            def stamp(c,x,y,w_,h_):
-                im=letter(c,w_,h_,F[w])
-                for a in range(im.width):
-                    for q in range(im.height):
-                        if im.getpixel((a,q)): on.add((x+a,y+q))
+            def stamp(k,c,x,y):   # 갈무리 원래 크기 그대로
+                for a,q in galmuri.bits(k,c): on.add((int(x)+a,int(y)+q))
             if mode==3:
-                for k,ch in enumerate(T[0]): stamp(ch,100+k*9,44,8,10)
+                for i,ch in enumerate(T[0]): stamp(7,ch,103+i*8,46)
             elif mode==1:
-                cw=min(W//len(T[0]),H)-1
-                for k,ch in enumerate(T[0]): stamp(ch,bx[0]+k*(cw+2),bx[1],cw,min(H,cw+1))
+                x=bx[0]+(W-15*len(T[0]))//2
+                for i,ch in enumerate(T[0]): stamp(14,ch,x+i*15,bx[1]+(H-14)//2)
             else:
-                nc=len(T); cw=W//nc
-                for k,t in enumerate(T):
-                    m_=max(len(q) for q in T); ch_=H/(len(t)-.6*t.count(' ')) if nc==1 else H/m_; 
-                    if mode==2: ch_=min(ch_,13)
-                    # 짧은 줄은 아래로 붙여 원본처럼 엇갈리게
-                    y=bx[1]+(0 if k==0 else H-ch_*len(t)); kx=bx[0]+k*cw
-                    if mode==2 and nc==2: kx=bx[0]+(nc-1-k)*cw     # 원본: 오른쪽 줄이 먼저
+                nc=len(T); cw=W//nc; k=11 if mode==2 else 14; S=galmuri.SZ[k][1]
+                sp=S//2-1; n_=max(len(t.replace(' ',''))*S+(t.count(' ')*sp if nc==1 else t.count(' ')*S) for t in T); m_=max(len(t.replace(' ','')) for t in T)
+                pit=S+min(4 if k==14 else 1,max(0,(H-n_)//m_))      # 글자 간격만 조절
+                for i,t in enumerate(T):
+                    h=len(t.replace(' ',''))*pit-(pit-S)-1+t.count(' ')*(sp if nc==1 else pit)
+                    y=bx[1]+((H-h)//2 if nc==1 else 0 if i==0 else H-h)
+                    kx=bx[0]+(nc-1-i if mode==2 and nc==2 else i)*cw+(cw-S)//2
                     for c in t:
-                        if c==' ' and nc==1: y+=ch_*.4; continue
-                        if c!=' ': 
-                            lh=int(ch_)-2-e; lw=min(cw-1-2*e,int(lh*1.5))
-                            if lh>lw*1.35: yo=(lh-int(lw*1.35))//2; lh=int(lw*1.35)
-                            else: yo=0
-                            stamp(c,kx+(cw-lw)//2,int(y)+e+yo,lw,lh)
-                        y+=ch_
+                        if c==' ': y+=sp if nc==1 else pit; continue
+                        stamp(k,c,kx,y); y+=pit
             if outl:
                 for a,q in on:
                     for i in(-1,0,1):

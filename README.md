@@ -1,10 +1,10 @@
 # 천사의 시 (PC엔진 SUPER CD-ROM²) 비공식 한글패치
 
-PC엔진 SUPER CD-ROM² 일본판 **天使の詩** 비공식 한국어 패치입니다. 모든 문장을 직접 번역했습니다. (v1.0.1, 2026-12-24)
+PC엔진 SUPER CD-ROM² 일본판 **天使の詩** 비공식 한국어 패치입니다. 모든 문장을 직접 번역했습니다. (v1.0.2, 2026-12-24)
 
 **[패치 다운로드](../../releases/latest)** · [기술 설명](docs/TECHNICAL.md) · [재빌드](docs/BUILD.md) · [변경 기록](CHANGELOG.md) · [권리 안내](RIGHTS.md)
 
-릴리즈에는 패치 파일 `Tenshi_no_Uta_PCE_KO_v1.0.1.xdelta` (약 0.9MB, 무압축) 하나만 있습니다. 게임 원본과 완성 이미지는 제공하지 않습니다.
+릴리즈에는 패치 파일 `Tenshi_no_Uta_PCE_KO_v1.0.2.xdelta` (약 0.9MB, 무압축) 하나만 있습니다. 게임 원본과 완성 이미지는 제공하지 않습니다.
 
 ![타이틀](docs/images/01_title.png)
 
@@ -24,11 +24,11 @@ PC엔진 SUPER CD-ROM² 일본판 **天使の詩** 비공식 한국어 패치입
 | 원본 BIN MD5 | `105018abed529992a6effddec29b2107` |
 | 원본 BIN SHA-1 | `c6175f03e9ad356d51167e2cb44a12df779dd509` |
 | 원본 BIN SHA-256 | `56b56fd6c50673a27dfcd3fcc1dc4b567ca469910d75f540b195879e054983bf` |
-| xdelta 크기 | 898,856 바이트 |
-| xdelta SHA-256 | `2d1677b0da71fbba105c74e13133cb9e53eb8b76dc780b9fb7c1e8d7daae3344` |
+| xdelta 크기 | 896,034 바이트 |
+| xdelta SHA-256 | `56cb1998747d3a451770bc0a118860e6a0254820174c0a47fe838882a9588330` |
 | 결과 BIN 크기 | 502,144,944 바이트 (원본과 같음) |
-| 결과 BIN MD5 | `9eafe7beadb320994f03dcc0edab457c` |
-| 결과 BIN SHA-256 | `31e1bd07bec17b3e34c5ae2fde6a7ee0279980044e6d5a4897dce7f0863ac6a5` |
+| 결과 BIN MD5 | `aa0dc6251b1ab647f0c6ff0094b28d97` |
+| 결과 BIN SHA-256 | `44e7f0a37d8540a7f960befbe11f5fed7d0a37120b6210712bd12f0d9a23cab1` |
 
 ## 적용 방법
 1. 원본을 **BIN 하나 + CUE** 로 준비합니다.
@@ -42,7 +42,7 @@ PC엔진 SUPER CD-ROM² 일본판 **天使の詩** 비공식 한국어 패치입
      ```
 2. xdeltaUI 같은 도구로 xdelta를 적용합니다. (Patch = xdelta, Source File = 원본 BIN, Output File = 새 파일명)
    ```
-   xdelta3 -d -s "Tenshi no Uta (Japan).bin" Tenshi_no_Uta_PCE_KO_v1.0.1.xdelta "Tenshi no Uta (Korean).bin"
+   xdelta3 -d -s "Tenshi no Uta (Japan).bin" Tenshi_no_Uta_PCE_KO_v1.0.2.xdelta "Tenshi no Uta (Korean).bin"
    ```
 3. 원본 `.cue` 를 복사해 이름을 바꾸고, 첫 줄 `FILE "..."` 을 새 BIN 파일명으로 고칩니다.
 4. 만들어진 `.cue` 를 PC엔진 CD를 지원하는 에뮬레이터에서 실행합니다. **시스템 카드 3.0(SUPER CD-ROM²)** 이 필요합니다.
@@ -56,7 +56,7 @@ PC엔진 SUPER CD-ROM² 일본판 **天使の詩** 비공식 한국어 패치입
 - 음성만 나오던 이벤트 영상에 한글 자막
 - 미니게임 3종의 문구, 오프닝의 이름·성우 표기, 스태프롤
 - 타이틀: 원본 로고를 가리지 않게 아래에 작은 「천사의 시」 표기
-- 글꼴: 나눔스퀘어 네오
+- 글꼴: 갈무리 (원래 크기 그대로 사용)
 
 ### 그대로 둔 것
 - 타이틀 로고, 원본부터 영어인 표기, 음악·음성·효과음은 원본 그대로입니다.
