@@ -39,7 +39,22 @@ KG=B2+N1; REST=KG[NFIX:]        # 고정 구획에 못 들어간 전역 글자�
 # 쪽지 M 은 전투 중에도 유지됨
 GL=B1+KG[:NFIX]+N2
 NG=len(GL); NA=341   # NG=구역 글꼴 시작 번호
+# 저장(여행 일지)할 수 있는 구역. 저장·불러오기 목록은 어느 구역에서나 이 이름들을 그려야 하므로
+# 이름 글자(SVX)는 모든 구역 글꼴에서 같은 번호(REST 바로 뒤)에 둔다
+SVA=[272,365,458,551,644,737,830,923,1016,1109,1202,1295,1388,1667,1760,1853,2039,2132,2225,2318,2504,2597]
+_sn={c for a in SVA for c in PLACE[a] if han(c)}
+_st=[c for c in REST if c in _sn]; REST=[c for c in REST if c not in _sn]+_st
+SVX=sorted(c for c in _sn if c in BTL or (c not in GL and c not in REST))
+SV0=NG+len(REST)-len(_st); SVI={**{c:i for i,c in enumerate(GL) if c not in BTL},**{c:NG+i for i,c in enumerate(REST+SVX)}}
 best=max(range(0,len(GL)-153),key=lambda s:sum(freq[c] for c in GL[s:s+154])); W0=best
+# 이름표 축약 부호($80~$9F)와 뒤 바이트가 겹치는 이름 글자는 같은 무리(N1)의 다른 글자와 자리를 바꾼다
+_wide=lambda i:not W0<=i<W0+154
+_bad=lambda i:_wide(i) and 0x80<=0x40+i%192<0xa0
+for c in sorted(_sn):
+    if c in GL and c not in BTL and _bad(GL.index(c)):
+        i=GL.index(c); assert c in N1; j=min((j for j,x in enumerate(GL) if x in N1 and x not in _sn and _wide(j) and not _bad(j)),key=lambda j:(abs(j-i),j))
+        GL[i],GL[j]=GL[j],GL[i]
+SVI={**{c:i for i,c in enumerate(GL) if c not in BTL},**{c:NG+i for i,c in enumerate(REST+SVX)}}
 GI={c:i for i,c in enumerate(GL+REST)}
 def onebyte(i):
     k=i-W0
@@ -51,9 +66,9 @@ def areafont(a):
     for t in AREATXT.get(a,[]): s|=H(t)
     s|=H(PLACE.get(a,''))|mset
     if a==86:   # WR 을 끝에서 WE 글자 앞에 두어 전투 글꼴($77)과 같은 주소가 되게 한다
-        r=REST+sorted(s-set(GL)-set(REST)-BTL)+sorted((s&BTL)-WN); q=len(r)-WE; assert q>=0
+        r=REST+SVX+sorted(s-set(GL)-set(REST)-BTL-set(SVX))+sorted((s&BTL)-WN-set(SVX)); q=len(r)-WE; assert q>=len(REST+SVX)
         return r[:q]+WR+r[q:]
-    f=REST+sorted(s-set(GL)-set(REST)-BTL)+[c for c in sorted(s&BTL)]
+    f=REST+SVX+sorted(s-set(GL)-set(REST)-BTL-set(SVX))+sorted((s&BTL)-set(SVX))
     return f
 HALF={' ':0x10,'.':0x11,',':0x12,'!':0x13,'！':0x13,'?':0x14,'？':0x14,'‘':0x15,'’':0x16,':':0x17,"'":0x16}
 SYM={'（':'（','(':'（',')':'）','）':'）','·':'・','－':'－','～':'～','~':'～','-':'－','×':'×','…':'…','「':'「','」':'」','　':'　','＆':'＆'}
