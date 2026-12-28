@@ -1,16 +1,16 @@
 {
-  "version": "v1.0.3",
+  "version": "v1.0.4",
   "game": "Tenshi no Uta (Japan) PC Engine SUPER CD-ROM2",
   "patches": [
     {
       "source_name": "Tenshi no Uta (Japan).bin",
       "result_name": "Tenshi no Uta (Korean).bin",
-      "xdelta": "Tenshi_no_Uta_PCE_KO_v1.0.3.xdelta",
+      "xdelta": "Tenshi_no_Uta_PCE_KO_v1.0.4.xdelta",
       "xdelta_hash": {
-        "size": 898450,
-        "md5": "90d1eeb7f3e490574f21e53e6bdb4624",
-        "sha1": "aebae79204ce9646ed06eebbcd7c3bd2660f14af",
-        "sha256": "08c64c0341dfb9199c177689582ffb3766c4417f03885a5b3f11d6898ef04f90"
+        "size": 900184,
+        "md5": "aea8fe14af2b9d5b9423504a6795c938",
+        "sha1": "8a688cf51405b757de9c069bc9f95e3f2ffd1bfc",
+        "sha256": "9f58a79261506246e8d2460710b48c419e8c230abe13828988fba369871189b4"
       },
       "source": {
         "size": 502144944,
@@ -20,9 +20,9 @@
       },
       "result": {
         "size": 502144944,
-        "md5": "715ee30d62a117d2607d081e9ffded0e",
-        "sha1": "78c69787c4b0715c41126acebe56a4a956eaa1d1",
-        "sha256": "b8808f019584110ffc4962bbd43959ae85c1d76bfd49027e64a9b8009e4f66db"
+        "md5": "23e89df459ddbd96aabb8a623e754efe",
+        "sha1": "2799bd4dbc2aebbd631ff274b16fb14316ba1cb6",
+        "sha256": "1acf7cb708358efe7c90ed1c1b0f75ef1a5dc6ff22f77f245906f2954afbac51"
       }
     }
   ]

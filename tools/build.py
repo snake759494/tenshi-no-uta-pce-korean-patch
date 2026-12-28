@@ -309,6 +309,7 @@ TOWN={272,365,458,551,644,923,1016,1109,1202,1295,1667,1760,2318,2969}   # 조�
 for a in sorted(L):
     x=(a+32)*2048+0x4000; W=bytearray(ORG[x:x+0x4000]); fo=areafont(a); idx=index(a)
     slots=[(o-x,l,enc(layout(t),idx)) for (o,l,u,_),t in zip(L[a],AREATXT[a])]
+    if a==2318: assert W[0x2463:0x2466]==b'\xff\x81\x75'; W[0x2464]=0   # 원본 결함: 왕에게 다시 말 걸면 글 명령(00) 없이 문장 한가운데로 뛴다
     if a in PLACE:
         t=PLACE[a]; w=width(t); po=0x11 if dec(ORG,x+0x11) else 0x12; n=dec(ORG,x+po)[1]-x-po
         if w<=20: t=' '*((20-w)//2)+t+' '*(20-w-(20-w)//2)

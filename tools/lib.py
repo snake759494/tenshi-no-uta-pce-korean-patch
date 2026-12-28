@@ -6,6 +6,17 @@ for f in sorted(glob.glob('tr/0*.txt')):
     for l in open(f,encoding='utf8'):
         l=l.rstrip('\n')
         if l: i,t=l.split('|',1); TR[int(i)]=t
+# text.json 의 해석기(script.py)가 놓친 문장: 장면 전환 명령 0x25·0x26 뒤, 해석이 막힌 갈래, 참조가 없는 문장.
+# tr/extra.txt = 구역:오프셋|번역. 번호는 기존 번호를 밀지 않도록 맨 뒤에 붙인다
+def _extra():
+    from areas import d; from txt import dec
+    for l in open('tr/extra.txt',encoding='utf8'):
+        l=l.rstrip('\n')
+        if not l: continue
+        k,t=l.split('|',1); a,o=k.split(':'); a=int(a); x=(a+32)*2048+0x4000+int(o,16); r=dec(d,x); i=len(U)
+        assert r and all(x>=q[0]+q[1] or r[1]<=q[0] for q in L[a]),k
+        U.append(r[0]); TR[i]=t; L[a].append([x,r[1]-x,i,d[x-1]]); L[a].sort()
+_extra()
 def load(f):
     r=[]
     for l in open(f'tr/{f}.txt',encoding='utf8'):

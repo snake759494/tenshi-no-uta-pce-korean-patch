@@ -15,6 +15,7 @@ def dec(b,o,lim=2000):
         elif c==0x0b: s+='▽';i+=1
         elif 0x28<=c<=0x7a: s+=bytes([0x82,c+0x77]).decode('cp932','replace');i+=1
         elif 0xa7<=c<=0xdd: s+=bytes(KT[2*(c-0xa7):2*(c-0xa7)+2]).decode('cp932','replace');i+=1
+        elif c in(0xde,0xdf): s+='゛゜'[c-0xde];i+=1   # 원본 오타(반각 탁점): 1202 구역 ハーテ゛ィー
         elif c==0x20 and b[i+1]==0x20: s+='＿';i+=2
         elif c==0x25:
             j=i+1

@@ -55,6 +55,7 @@ for a in L:
     for (o,l,u,_) in L[a]: sl|=set(range(o-x,o-x+l))
     out=[i for i in chg if i not in sl and O[x+i]!=0xff]
     out=[i for i in out if not 0x11<=i<0x28]
+    if a==2318: out=[i for i in out if i!=0x2464]
     if out: print('밖 변경',a,len(out),hex(out[0]))
     # 줄 폭
     for t in AREATXT[a]:

@@ -1,10 +1,10 @@
 # 천사의 시 (PC엔진 SUPER CD-ROM²) 비공식 한글패치
 
-PC엔진 SUPER CD-ROM² 일본판 **天使の詩** 비공식 한국어 패치입니다. 모든 문장을 직접 번역했습니다. (v1.0.3, 2026-12-27)
+PC엔진 SUPER CD-ROM² 일본판 **天使の詩** 비공식 한국어 패치입니다. 모든 문장을 직접 번역했습니다. (v1.0.4, 2026-12-28)
 
 **[패치 다운로드](../../releases/latest)** · [기술 설명](docs/TECHNICAL.md) · [재빌드](docs/BUILD.md) · [변경 기록](CHANGELOG.md) · [권리 안내](RIGHTS.md)
 
-릴리즈에는 패치 파일 `Tenshi_no_Uta_PCE_KO_v1.0.3.xdelta` (약 0.9MB, 무압축) 하나만 있습니다. 게임 원본과 완성 이미지는 제공하지 않습니다.
+릴리즈에는 패치 파일 `Tenshi_no_Uta_PCE_KO_v1.0.4.xdelta` (약 0.9MB, 무압축) 하나만 있습니다. 게임 원본과 완성 이미지는 제공하지 않습니다.
 
 ![타이틀](docs/images/01_title.png)
 
@@ -24,11 +24,11 @@ PC엔진 SUPER CD-ROM² 일본판 **天使の詩** 비공식 한국어 패치입
 | 원본 BIN MD5 | `105018abed529992a6effddec29b2107` |
 | 원본 BIN SHA-1 | `c6175f03e9ad356d51167e2cb44a12df779dd509` |
 | 원본 BIN SHA-256 | `56b56fd6c50673a27dfcd3fcc1dc4b567ca469910d75f540b195879e054983bf` |
-| xdelta 크기 | 898,450 바이트 |
-| xdelta SHA-256 | `08c64c0341dfb9199c177689582ffb3766c4417f03885a5b3f11d6898ef04f90` |
+| xdelta 크기 | 900,184 바이트 |
+| xdelta SHA-256 | `9f58a79261506246e8d2460710b48c419e8c230abe13828988fba369871189b4` |
 | 결과 BIN 크기 | 502,144,944 바이트 (원본과 같음) |
-| 결과 BIN MD5 | `715ee30d62a117d2607d081e9ffded0e` |
-| 결과 BIN SHA-256 | `b8808f019584110ffc4962bbd43959ae85c1d76bfd49027e64a9b8009e4f66db` |
+| 결과 BIN MD5 | `23e89df459ddbd96aabb8a623e754efe` |
+| 결과 BIN SHA-256 | `1acf7cb708358efe7c90ed1c1b0f75ef1a5dc6ff22f77f245906f2954afbac51` |
 
 ## 적용 방법
 1. 원본을 **BIN 하나 + CUE** 로 준비합니다.
@@ -42,7 +42,7 @@ PC엔진 SUPER CD-ROM² 일본판 **天使の詩** 비공식 한국어 패치입
      ```
 2. xdeltaUI 같은 도구로 xdelta를 적용합니다. (Patch = xdelta, Source File = 원본 BIN, Output File = 새 파일명)
    ```
-   xdelta3 -d -s "Tenshi no Uta (Japan).bin" Tenshi_no_Uta_PCE_KO_v1.0.3.xdelta "Tenshi no Uta (Korean).bin"
+   xdelta3 -d -s "Tenshi no Uta (Japan).bin" Tenshi_no_Uta_PCE_KO_v1.0.4.xdelta "Tenshi no Uta (Korean).bin"
    ```
 3. 원본 `.cue` 를 복사해 이름을 바꾸고, 첫 줄 `FILE "..."` 을 새 BIN 파일명으로 고칩니다.
 4. 만들어진 `.cue` 를 PC엔진 CD를 지원하는 에뮬레이터에서 실행합니다. **시스템 카드 3.0(SUPER CD-ROM²)** 이 필요합니다.
@@ -81,7 +81,7 @@ PC엔진 SUPER CD-ROM² 일본판 **天使の詩** 비공식 한국어 패치입
 | ![일반 전투](docs/images/10_battle.png)<br>일반 전투 | ![일반 전투 — 지토의 공격](docs/images/11_battle2.png)<br>일반 전투 — 지토의 공격 |
 | ![보스전 — 마왕 루키펠](docs/images/12_boss.png)<br>보스전 — 마왕 루키펠 | ![미니게임 — 스네이크 박스](docs/images/13_minigame.png)<br>미니게임 — 스네이크 박스 |
 | ![이벤트 영상의 한글 자막](docs/images/14_movie1.png)<br>이벤트 영상의 한글 자막 | ![이벤트 영상의 한글 자막 2](docs/images/15_movie2.png)<br>이벤트 영상의 한글 자막 2 |
-| ![저장 목록](docs/images/16_save.png)<br>저장 목록 |  |
+| ![저장 목록](docs/images/16_save.png)<br>저장 목록 | ![체피오트 왕과의 대화](docs/images/17_king.png)<br>체피오트 왕과의 대화 |
 
 ## 재빌드
 번역문(`text/ko`)과 제작 도구(`tools`)를 공개합니다. 방법은 [docs/BUILD.md](docs/BUILD.md), 글꼴은 [docs/FONT_CREDITS.md](docs/FONT_CREDITS.md)를 보세요. 게임 원본·일본어 원문·글꼴 파일은 넣지 않았습니다.
